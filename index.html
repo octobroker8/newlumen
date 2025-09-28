@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen Trading Platform</title>
+    
+    <style>
+        /* ... (todo o CSS anterior permanece o mesmo) ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1d29;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .trading-platform {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        /* Sidebar esquerda */
+        .sidebar-left {
+            width: 80px;
+            background: #1a1d29;
+            border-right: 1px solid #2d3142;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+        
+        .logo-space {
+            height: 60px;
+            margin: 0 15px 30px 15px;
+            background: #252836;
+            border-radius: 8px;
+            border: 2px dashed #3d4354;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c7293;
+            font-size: 10px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .nav-item {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px auto;
+            background: #252836;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #6c7293;
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .nav-item:hover {
+            background: #2d3142;
+            color: #ffffff;
+        }
+        
+        .nav-item.active {
+            background: #00d4aa;
+            color: #ffffff;
+        }
+        
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 30px;
+            background: #00d4aa;
+            border-radius: 2px;
+        }
+        
+        .nav-label {
+            font-size: 8px;
+            margin-top: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .nav-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Conteúdo principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header superior */
+        .top-header {
+            background: #1a1d29;
+            height: 70px;
+            border-bottom: 1px solid #2d3142;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            flex-shrink: 0;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .platform-title {
+            color: #6c7293;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .promo-banner {
+            background: linear-gradient(90deg, #00d4aa 0%, #00b894 100%);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .balance-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .balance-label {
+            color: #6c7293;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        
+        .balance-amount {
+            color: #00d4aa;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .header-btn {
+            background: #00d4aa;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .header-btn:hover {
+            background: #00b894;
+        }
+        
+        .header-btn.secondary {
+            background: #252836;
+            color: #ffffff;
+        }
+        
+        .header-btn.secondary:hover {
+            background: #2d3142;
+        }
+        
+        /* Área principal de trading */
+        .trading-area {
+            flex: 1;
+            display: flex;
+        }
+        
+        /* Área do gráfico */
+        .chart-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1a1d29;
+            position: relative;
+        }
+        
+        .chart-header {
+            background: #1a1d29;
+            height: 60px;
+            border-bottom: 1px solid #2d3142;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            flex-shrink: 0;
+        }
+        
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .asset-selector {
+            background: #252836;
+            border: 1px solid #3d4354;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .asset-flag {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #f0b90b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .asset-percentage {
+            color: #00d4aa;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .asset-time {
+            color: #6c7293;
+            font-size: 12px;
+        }
+        
+        .chart-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tool-btn {
+            width: 32px;
+            height: 32px;
+            background: #252836;
+            border: 1px solid #3d4354;
+            color: #6c7293;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            position: relative; /* Para o menu de indicadores */
+        }
+        
+        .tool-btn:hover {
+            background: #2d3142;
+            color: #ffffff;
+        }
+        
+        .tool-btn.active {
+            background: #00d4aa;
+            color: #ffffff;
+        }
+        
+        .timeframe-selector {
+            background: #252836;
+            border: 1px solid #3d4354;
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        
+        /* Menu de Indicadores */
+        .indicators-menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: #252836;
+            border: 1px solid #3d4354;
+            border-radius: 6px;
+            z-index: 100;
+            width: 200px;
+            padding: 10px;
+        }
+        
+        .indicators-menu-item {
+            padding: 8px 12px;
+            color: #ffffff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .indicators-menu-item:hover {
+            background: #3d4354;
+        }
+        
+        .chart-container {
+            flex: 1;
+            position: relative;
+            background: #1a1d29;
+        }
+        
+        #chartdiv {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .chart-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 29, 41, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .overlay-title {
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .overlay-subtitle {
+            color: #6c7293;
+            font-size: 12px;
+        }
+        
+        /* Painel de trading direito */
+        .trading-panel {
+            width: 320px;
+            background: #1a1d29;
+            border-left: 1px solid #2d3142;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        
+        .trading-header {
+            height: 60px;
+            border-bottom: 1px solid #2d3142;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            flex-shrink: 0;
+        }
+        
+        .trading-mode {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00d4aa;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .mode-indicator {
+            width: 8px;
+            height: 8px;
+            background: #00d4aa;
+            border-radius: 50%;
+        }
+        
+        .trading-content {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto; /* Adicionado para rolagem em telas menores */
+        }
+        
+        .timer-section {
+            text-align: center;
+        }
+        
+        .timer-label {
+            color: #6c7293;
+            font-size: 12px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .timer-display {
+            background: #252836;
+            border: 1px solid #3d4354;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .timer-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .timer-btn {
+            width: 24px;
+            height: 24px;
+            background: #3d4354;
+            border: none;
+            border-radius: 4px;
+            color: #6c7293;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .timer-btn:hover {
+            background: #4a5568;
+            color: #ffffff;
+        }
+        
+        .investment-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .section-label {
+            color: #6c7293;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .investment-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .investment-btn {
+            width: 32px;
+            height: 32px;
+            background: #252836;
+            border: 1px solid #3d4354;
+            color: #6c7293;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .investment-btn:hover {
+            background: #2d3142;
+            color: #ffffff;
+        }
+        
+        .investment-input {
+            flex: 1;
+            background: #252836;
+            border: 1px solid #3d4354;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .investment-input:focus {
+            outline: none;
+            border-color: #00d4aa;
+        }
+        
+        .investment-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .investment-option {
+            flex: 1;
+            background: #252836;
+            border: 1px solid #3d4354;
+            color: #ffffff;
+            padding: 8px 0;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .investment-option:hover,
+        .investment-option.active {
+            background: #00d4aa;
+            border-color: #00d4aa;
+        }
+        
+        .payout-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #252836;
+            border: 1px solid #3d4354;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        
+        .payout-label {
+            color: #6c7293;
+            font-size: 12px;
+        }
+        
+        .payout-value {
+            color: #00d4aa;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .trade-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .trade-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .trade-btn.buy {
+            background: #00d4aa;
+            color: #ffffff;
+        }
+        
+        .trade-btn.buy:hover {
+            background: #00b894;
+        }
+        
+        .trade-btn.sell {
+            background: #ff4d4d;
+            color: #ffffff;
+        }
+        
+        .trade-btn.sell:hover {
+            background: #e60000;
+        }
+        
+        .operations-section {
+            background: #252836;
+            border: 1px solid #3d4354;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            color: #6c7293;
+            font-size: 12px;
+        }
+        
+        .operations-section p {
+            margin-top: 10px;
+        }
+        
+        /* Media Queries para responsividade */
+        @media (max-width: 1200px) {
+            .trading-panel {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar-left {
+                width: 60px;
+                padding: 10px 0;
+            }
+            .logo-space {
+                height: 40px;
+                margin: 0 10px 20px 10px;
+            }
+            .nav-item {
+                width: 40px;
+                height: 40px;
+                margin-bottom: 10px;
+                font-size: 16px;
+            }
+            .nav-item.active::before {
+                left: -10px;
+                height: 20px;
+            }
+            .nav-label {
+                display: none;
+            }
+            .main-content {
+                flex: 1;
+                width: 100%;
+            }
+            .top-header {
+                display: none; /* Esconde o header superior em mobile para economizar espaço */
+            }
+            .trading-area {
+                flex-direction: column;
+            }
+            .chart-area {
+                height: 50vh; /* Ocupa metade da tela em mobile */
+            }
+            .trading-panel {
+                width: 100%;
+                height: auto;
+                border-left: none;
+                border-top: 1px solid #2d3142;
+            }
+            .trading-content {
+                max-height: 40vh; /* Limita a altura para caber na tela */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .trading-platform {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+            .sidebar-left {
+                width: 100%;
+                height: 60px;
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+                border-right: none;
+                border-bottom: 1px solid #2d3142;
+                padding: 0;
+            }
+            .logo-space {
+                display: none; /* Esconde a logo em mobile para economizar espaço */
+            }
+            .nav-item {
+                margin: 0;
+                width: 50px;
+                height: 50px;
+            }
+            .nav-item.active::before {
+                display: none;
+            }
+            .nav-label {
+                display: none;
+            }
+            .main-content {
+                flex: 1;
+                width: 100%;
+            }
+            .top-header {
+                display: none; /* Esconde o header superior em mobile para economizar espaço */
+            }
+            .trading-area {
+                flex-direction: column;
+            }
+            .chart-area {
+                height: 50vh; /* Ocupa metade da tela em mobile */
+            }
+            .trading-panel {
+                width: 100%;
+                height: auto;
+                border-left: none;
+                border-top: 1px solid #2d3142;
+            }
+            .trading-content {
+                max-height: 40vh; /* Limita a altura para caber na tela */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar-left {
+                height: 50px;
+            }
+            .nav-item {
+                width: 45px;
+                height: 45px;
+            }
+            .chart-header {
+                padding: 0 5px;
+            }
+            .asset-selector {
+                padding: 5px 8px;
+                font-size: 10px;
+            }
+            .tool-btn {
+                width: 24px;
+                height: 24px;
+                font-size: 12px;
+            }
+            .timeframe-selector {
+                padding: 3px 6px;
+                font-size: 9px;
+            }
+            .investment-input {
+                padding: 5px 8px;
+                font-size: 12px;
+            }
+            .investment-option {
+                padding: 5px 0;
+                font-size: 10px;
+            }
+            .trade-btn {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+
+    </style>
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- AmCharts 5 -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/stock.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Dark.js"></script>
+
+</head>
+<body>
+    <div class="trading-platform">
+        <!-- Sidebar Esquerda -->
+        <div class="sidebar-left">
+            <div class="logo-space">LOGO</div>
+            <div class="nav-item active">
+                <i class="fas fa-chart-line"></i>
+                <span class="nav-label">Trade</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-question-circle"></i>
+                <span class="nav-label">Suporte</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-user"></i>
+                <span class="nav-label">Conta</span>
+                <span class="nav-badge">4</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-trophy"></i>
+                <span class="nav-label">Torneios</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-store"></i>
+                <span class="nav-label">Mercado</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-ellipsis-h"></i>
+                <span class="nav-label">Mais</span>
+            </div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div class="main-content">
+            <!-- Header Superior -->
+            <div class="top-header">
+                <div class="header-left">
+                    <div class="platform-title">WEB TRADING PLATFORM</div>
+                    <div class="promo-banner">
+                        <i class="fas fa-rocket"></i>
+                        <span>Receba um bônus de 30% no seu primeiro depósito</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="balance-section">
+                        <span class="balance-label">CONTA REAL</span>
+                        <span class="balance-amount">R$0.00</span>
+                    </div>
+                    <button class="header-btn"><i class="fas fa-plus"></i> Depósito</button>
+                    <button class="header-btn secondary">Retirada</button>
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+
+            <!-- Área de Trading (Gráfico + Painel Direito ) -->
+            <div class="trading-area">
+                <!-- Área do Gráfico -->
+                <div class="chart-area">
+                    <div class="chart-header">
+                        <div class="asset-info">
+                            <div class="asset-selector">
+                                <span class="asset-flag">A</span> AUD/CAD <i class="fas fa-caret-down"></i>
+                            </div>
+                            <span class="asset-percentage">87%</span>
+                            <span class="asset-time" id="asset-time">--:--:--</span>
+                        </div>
+                        <div class="chart-tools">
+                            <button class="tool-btn"><i class="fas fa-pencil-alt"></i></button>
+                            <div class="tool-btn" id="indicators-btn">
+                                <i class="fas fa-chart-bar"></i>
+                                <div class="indicators-menu" id="indicators-menu">
+                                    <div class="indicators-menu-item" data-indicator="volume">Volume</div>
+                                    <div class="indicators-menu-item" data-indicator="sma">Média Móvel (SMA)</div>
+                                    <div class="indicators-menu-item" data-indicator="ema">Média Móvel (EMA)</div>
+                                    <div class="indicators-menu-item" data-indicator="rsi">RSI</div>
+                                    <div class="indicators-menu-item" data-indicator="bollinger">Bandas de Bollinger</div>
+                                </div>
+                            </div>
+                            <button class="tool-btn active"><i class="fas fa-chart-line"></i></button>
+                            <select class="timeframe-selector" id="timeframe-selector">
+                                <option value="1m">1m</option>
+                                <option value="5m">5m</option>
+                                <option value="15m">15m</option>
+                                <option value="30m">30m</option>
+                                <option value="1h">1h</option>
+                                <option value="4h">4h</option>
+                                <option value="1d">1d</option>
+                            </select>
+                            <button class="tool-btn" id="clear-indicators-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="chartdiv"></div>
+                        <div class="chart-overlay" id="chart-overlay" style="display: flex;">
+                            <p class="overlay-title">Carregando dados...</p>
+                            <p class="overlay-subtitle">Aguarde enquanto o gráfico é carregado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Trading Direito -->
+                <div class="trading-panel">
+                    <div class="trading-header">
+                        <div class="trading-mode">
+                            <span class="mode-indicator"></span> Negociação
+                        </div>
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="trading-content">
+                        <div class="timer-section">
+                            <label class="timer-label">Tempo</label>
+                            <div class="timer-display">
+                                <button class="timer-btn" id="timer-minus"><i class="fas fa-minus"></i></button>
+                                <span class="timer-value" id="countdown-display">00:01:00</span>
+                                <button class="timer-btn" id="timer-plus"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <small style="color: #6c7293; font-size: 10px; margin-top: 5px; display: block;">TEMPO DE EXPIRAÇÃO</small>
+                        </div>
+
+                        <div class="investment-section">
+                            <label class="section-label">Investimento</label>
+                            <div class="investment-controls">
+                                <button class="investment-btn" id="investment-minus"><i class="fas fa-minus"></i></button>
+                                <input type="number" class="investment-input" id="investment-amount" value="5" min="1">
+                                <button class="investment-btn" id="investment-plus"><i class="fas fa-plus"></i></button>
+                            </div>
+                            <div class="investment-options">
+                                <div class="investment-option active" data-value="5">5 R$</div>
+                                <div class="investment-option" data-value="10">10 R$</div>
+                                <div class="investment-option" data-value="25">25 R$</div>
+                                <div class="investment-option" data-value="50">50 R$</div>
+                                <div class="investment-option" data-value="100">100 R$</div>
+                            </div>
+                        </div>
+
+                        <div class="payout-section">
+                            <span class="payout-label">Seu pagamento:</span>
+                            <span class="payout-value" id="payout-display">9.35 R$</span>
+                        </div>
+
+                        <div class="trade-buttons">
+                            <button class="trade-btn buy"><i class="fas fa-arrow-up"></i> Para cima</button>
+                            <button class="trade-btn sell"><i class="fas fa-arrow-down"></i> Para baixo</button>
+                        </div>
+
+                        <div class="operations-section">
+                            <i class="fas fa-history" style="font-size: 30px; margin-bottom: 10px;"></i>
+                            <p>Você não tem nenhum histórico de operação. Adicione uma transação usando o formulário acima.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // Variáveis globais
+        let root, stockChart, mainPanel, valueSeries, volumeSeries, volumePanel;
+        let currentSymbol = 'AUDCAD';
+        let currentInterval = '1m';
+        let historicalData = [];
+        let lastCandleTime = 0;
+        let updateIntervalId;
+        const dataUrl = 'data.php';
+
+        // --- Funções de UI (sem alterações) ---
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+        }
+        function updateCountdownDisplay() {
+            let currentCountdownTime = 60;
+            document.getElementById('countdown-display').textContent = formatTime(currentCountdownTime);
+        }
+        document.getElementById('timer-minus').addEventListener('click', () => {
+            // Lógica do timer
+        });
+        document.getElementById('timer-plus').addEventListener('click', () => {
+            // Lógica do timer
+        });
+        function updatePayout() {
+            const investment = parseInt(document.getElementById('investment-amount').value);
+            const payoutPercentage = 0.87;
+            const payout = investment * (1 + payoutPercentage);
+            document.getElementById('payout-display').textContent = `${payout.toFixed(2)} R$`;
+        }
+        document.getElementById('investment-minus').addEventListener('click', () => {
+            let amount = parseInt(document.getElementById('investment-amount').value);
+            if (amount > 1) {
+                document.getElementById('investment-amount').value = amount - 1;
+                updatePayout();
+            }
+        });
+        document.getElementById('investment-plus').addEventListener('click', () => {
+            let amount = parseInt(document.getElementById('investment-amount').value);
+            document.getElementById('investment-amount').value = amount + 1;
+            updatePayout();
+        });
+        document.getElementById('investment-amount').addEventListener('input', updatePayout);
+        document.querySelectorAll('.investment-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.investment-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('investment-amount').value = this.dataset.value;
+                updatePayout();
+            });
+        });
+        
+        setInterval(() => {
+            document.getElementById('asset-time').textContent = new Date().toLocaleTimeString('pt-BR', {timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit'}) + ' UTC-3';
+        }, 1000);
+        
+        // --- Lógica do Gráfico ---
+
+        async function loadHistoricalData() {
+            document.getElementById('chart-overlay').style.display = 'flex';
+            historicalData = []; 
+            try {
+                const response = await fetch(`${dataUrl}?symbol=${currentSymbol}&type=history&interval=${currentInterval}&limit=300`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+
+                if (Array.isArray(data)) {
+                    historicalData = data.map(item => ({
+                        Date: item.timestamp * 1000,
+                        Open: item.open, High: item.high, Low: item.low, Close: item.close,
+                        Volume: item.volume
+                    }));
+                    lastCandleTime = historicalData.length > 0 ? historicalData[historicalData.length - 1].Date : 0;
+                    
+                    // Se o gráfico não existe, cria. Se existe, apenas atualiza os dados.
+                    if (!stockChart) {
+                        createChart();
+                    }
+                    valueSeries.data.setAll(historicalData);
+
+                } else {
+                    throw new Error(data.error || 'Formato de dados inválido.');
+                }
+            } catch (error) {
+                console.error('Erro ao carregar dados históricos:', error);
+                document.getElementById('chart-overlay').innerHTML = `<p class="overlay-title">Erro ao carregar dados.</p><p class="overlay-subtitle">${error.message}</p>`;
+            } finally {
+                if (historicalData.length > 0) {
+                   document.getElementById('chart-overlay').style.display = 'none';
+                }
+            }
+        }
+
+        function createChart() {
+            if (root) root.dispose();
+            
+            root = am5.Root.new("chartdiv");
+            root.setThemes([am5themes_Animated.new(root), am5themes_Dark.new(root)]);
+            stockChart = root.container.children.push(am5stock.StockChart.new(root, {}));
+
+            mainPanel = stockChart.panels.push(am5stock.StockPanel.new(root, {
+                wheelY: "zoomX", panX: true, panY: true, height: am5.percent(100)
+            }));
+            let valueAxis = mainPanel.yAxes.push(am5xy.ValueAxis.new(root, { 
+                renderer: am5xy.AxisRendererY.new(root, { opposite: true }),
+                // Ajuste para não começar do zero e dar uma margem
+                strictMinMax: true,
+                extraMax: 0.03,
+                extraMin: 0.03
+            }));
+            let dateAxis = mainPanel.xAxes.push(am5xy.DateAxis.new(root, {
+                baseInterval: { timeUnit: "minute", count: 1 },
+                renderer: am5xy.AxisRendererX.new(root, {}),
+                groupData: false
+            }));
+
+            valueSeries = mainPanel.series.push(am5xy.CandlestickSeries.new(root, {
+                name: currentSymbol,
+                xAxis: dateAxis, yAxis: valueAxis,
+                valueXField: "Date", openValueYField: "Open", highValueYField: "High", lowValueYField: "Low", valueYField: "Close",
+                legendValueText: "O:{openValueY.formatNumber('#.#####')} H:{highValueY.formatNumber('#.#####')} L:{lowValueY.formatNumber('#.#####')} C:{valueY.formatNumber('#.#####')}",
+                risingColor: am5.color(0x00d4aa),
+                fallingColor: am5.color(0xff4d4d)
+            }));
+            
+            valueSeries.columns.template.set("strokeWidth", 1);
+            
+            stockChart.set("scrollbarX", am5.Scrollbar.new(root, { orientation: "horizontal" }));
+            mainPanel.set("cursor", am5xy.XYCursor.new(root, {}));
+        }
+
+        async function updateRealtimeData() {
+            try {
+                // Apenas atualiza se o gráfico já foi criado
+                if (!valueSeries) return;
+
+                const response = await fetch(`${dataUrl}?symbol=${currentSymbol}&type=realtime&interval=${currentInterval}`);
+                const newCandle = await response.json();
+                if (newCandle && newCandle.timestamp) {
+                    const newCandleData = {
+                        Date: newCandle.timestamp, Open: newCandle.open, High: newCandle.high, Low: newCandle.low, Close: newCandle.close, Volume: newCandle.volume
+                    };
+                    if (newCandleData.Date === lastCandleTime) {
+                        valueSeries.data.setIndex(valueSeries.data.length - 1, newCandleData);
+                        if (volumeSeries) volumeSeries.data.setIndex(volumeSeries.data.length - 1, newCandleData);
+                    } else if (newCandleData.Date > lastCandleTime) {
+                        valueSeries.data.push(newCandleData);
+                        if (volumeSeries) volumeSeries.data.push(newCandleData);
+                        lastCandleTime = newCandleData.Date;
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao atualizar dados em tempo real:', error);
+            }
+        }
+
+        function addIndicator(type) {
+            if (type === 'volume') {
+                if (volumePanel) return;
+                mainPanel.set("height", am5.percent(70));
+                volumePanel = stockChart.panels.push(am5stock.StockPanel.new(root, {
+                    wheelY: "zoomX", panX: true, panY: true, height: am5.percent(30)
+                }));
+                let volumeAxis = volumePanel.yAxes.push(am5xy.ValueAxis.new(root, { renderer: am5xy.AxisRendererY.new(root, { opposite: true }) }));
+                let volumeDateAxis = volumePanel.xAxes.push(am5xy.DateAxis.new(root, {
+                    baseInterval: { timeUnit: "minute", count: 1 },
+                    renderer: am5xy.AxisRendererX.new(root, {}), groupData: true
+                }));
+                volumeSeries = volumePanel.series.push(am5xy.ColumnSeries.new(root, {
+                    name: "Volume", xAxis: volumeDateAxis, yAxis: volumeAxis,
+                    valueXField: "Date", valueYField: "Volume"
+                }));
+                volumeSeries.columns.template.adapters.add("fill", function(fill, target) {
+                    const dataItem = target.dataItem;
+                    if (dataItem) {
+                        const priceDataItem = valueSeries.dataItems[dataItem.get("index")];
+                        if (priceDataItem && priceDataItem.get("valueY") >= priceDataItem.get("openValueY")) {
+                            return am5.color(0x00d4aa);
+                        }
+                    }
+                    return am5.color(0xff4d4d);
+                });
+                volumeSeries.columns.template.set("fillOpacity", 0.5);
+                volumeSeries.data.setAll(historicalData);
+                return;
+            }
+
+            let indicator;
+            switch(type) {
+                case 'sma': indicator = am5stock.MovingAverage.new(root, { stockChart: stockChart, stockSeries: valueSeries, type: "sma" }); break;
+                case 'ema': indicator = am5stock.MovingAverage.new(root, { stockChart: stockChart, stockSeries: valueSeries, type: "ema" }); break;
+                case 'rsi': indicator = am5stock.RelativeStrengthIndex.new(root, { stockChart: stockChart, stockSeries: valueSeries }); break;
+                case 'bollinger': indicator = am5stock.BollingerBands.new(root, { stockChart: stockChart, stockSeries: valueSeries }); break;
+            }
+            if (indicator) {
+                 stockChart.indicators.push(indicator);
+            }
+        }
+        
+        function removeAllIndicators() {
+            stockChart.indicators.clear();
+            if (volumePanel) {
+                const panelIndex = stockChart.panels.indexOf(volumePanel);
+                if (panelIndex > -1) {
+                    let panelToRemove = stockChart.panels.getIndex(panelIndex);
+                    panelToRemove.dispose();
+                    stockChart.panels.removeIndex(panelIndex);
+                }
+                volumePanel = undefined;
+                volumeSeries = undefined;
+            }
+            mainPanel.set("height", am5.percent(100));
+        }
+
+        // --- Event Listeners ---
+        document.getElementById('timeframe-selector').addEventListener('change', (event) => {
+            currentInterval = event.target.value;
+            clearInterval(updateIntervalId);
+            loadHistoricalData();
+            updateIntervalId = setInterval(updateRealtimeData, 2000);
+        });
+        const indicatorsBtn = document.getElementById('indicators-btn');
+        const indicatorsMenu = document.getElementById('indicators-menu');
+        indicatorsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            indicatorsMenu.style.display = indicatorsMenu.style.display === 'block' ? 'none' : 'block';
+        });
+        document.addEventListener('click', () => { indicatorsMenu.style.display = 'none'; });
+        document.querySelectorAll('.indicators-menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                addIndicator(this.dataset.indicator);
+                indicatorsMenu.style.display = 'none';
+            });
+        });
+        document.getElementById('clear-indicators-btn').addEventListener('click', removeAllIndicators);
+
+        // --- Inicialização ---
+        am5.ready(function() {
+            updatePayout();
+            loadHistoricalData();
+            updateIntervalId = setInterval(updateRealtimeData, 2000);
+        });
+        window.addEventListener('beforeunload', () => {
+            if (updateIntervalId) clearInterval(updateIntervalId);
+            if (root) root.dispose();
+        });
+    </script>
+</body>
+</html>
